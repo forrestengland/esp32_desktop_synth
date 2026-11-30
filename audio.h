@@ -4,13 +4,15 @@
 
 #include "driver/i2s_std.h"
 
+constexpr int SAMPLE_RATE = 44100;
+
+#include "metronome.h"
+
 #define CONTROL_RATE 60.0f
 
 float noteFreq[128];
 
 int samplecounter = 0;
-
-constexpr int SAMPLE_RATE = 44100;
 
 #include "wavetable_osc.h"
 #include "ar_envelope.h"
@@ -76,7 +78,7 @@ void audio_set_amp(float amt) {
 }
 
 void audio_set_portamento(float amt) {
-  portamento = amt;
+  portamento = amt * 0.99;
 }
 
 void audio_set_env_filter_depth(float amount) {
@@ -287,6 +289,8 @@ void audioTask(void* parameter) {
 
     for (int i = 0; i < BLOCK_FRAMES; i++) {
 
+      //      metronome_update();
+
       wavetable_osc_process(&lfo);
       float lfoval = wavetable_osc_get_sample(&lfo);
 
@@ -313,6 +317,8 @@ void audioTask(void* parameter) {
       }
 
       float sample = 0.0f;
+
+      //      sample += metronome_get_sample();
 
       for (int v=0; v<VOICES; v++) {
 	if (voice[v].env.stage == ENV_IDLE) continue;

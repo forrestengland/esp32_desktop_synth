@@ -1,4 +1,4 @@
-25721421160747691
+25723217297650665
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -59409,6 +59409,13 @@ USB_A Female Connector receptacle
 6
 5
 Forrest_parts
+ads1115_module
+
+
+0
+10
+1
+Forrest_parts
 buck_module
 
 
@@ -59434,8 +59441,8 @@ pcm5102a_module
 
 
 0
-0
-0
+8
+8
 Forrest_parts
 pot
 

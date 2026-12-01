@@ -1,4 +1,4 @@
-25719624981344177
+25721421160747691
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -59409,6 +59409,13 @@ USB_A Female Connector receptacle
 6
 5
 Forrest_parts
+buck_module
+
+
+0
+4
+4
+Forrest_parts
 freenove_esp32_s3_otg
 
 
@@ -59422,6 +59429,13 @@ oled_0_96
 0
 4
 4
+Forrest_parts
+pcm5102a_module
+
+
+0
+0
+0
 Forrest_parts
 pot
 
@@ -103067,10 +103081,3 @@ Varistor VF
 0
 2
 2
-custom_footprints
-KYCON_KCDX-5S-N
-
-
-0
-7
-7

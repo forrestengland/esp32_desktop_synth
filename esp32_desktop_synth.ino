@@ -69,6 +69,10 @@ void on_usb_cc(uint8_t channel, uint8_t cc, uint8_t val) {
 	}
 }
 
+void on_din_cc(uint8_t channel, uint8_t ccnum, uint8_t val) {
+	on_usb_cc(channel, ccnum, val);
+}
+
 void on_button(int button, int state) {
 	Serial.printf("button %d: %d\n", button, state);
 	//	audio_set_wavetable(state);
@@ -110,6 +114,7 @@ void setup() {
 
 	din_midi_set_noteon_callback(on_din_noteon);
 	din_midi_set_pitchbend_callback(on_din_pitchbend);
+	din_midi_set_control_callback(on_din_cc);
 
 	usb_midi_set_noteon_callback(on_usb_noteon);
 	usb_midi_set_pitchbend_callback(on_usb_pitchbend);

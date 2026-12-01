@@ -26,9 +26,15 @@ char din_midi_debug_message[DIN_MIDI_DEBUG_MESSAGE_SIZE];
 
 typedef void (*din_midi_note_callback)(uint8_t channel, uint8_t note, uint8_t vel);
 typedef void (*din_midi_pitch_callback)(uint8_t channel, float value);
+typedef void (*din_midi_control_callback)(uint8_t channel, uint8_t ccnum, uint8_t value);
 
 din_midi_note_callback din_midi_noteon_cbk = 0;
 din_midi_pitch_callback din_midi_pitchbend_cbk = 0;
+din_midi_control_callback din_midi_cc_cbk = 0;
+
+void din_midi_set_control_callback(din_midi_control_callback cbk) {
+  din_midi_cc_cbk = cbk;
+}
 
 void din_midi_set_noteon_callback(din_midi_note_callback cbk) {
   din_midi_noteon_cbk = cbk;
@@ -149,6 +155,9 @@ unsigned char din_midi_read() {
 	  //	  snprintf(din_midi_debug_message, DIN_MIDI_DEBUG_MESSAGE_SIZE,
 	  //		   "din_midi: got control change: channel %d, control %d, val %d\n", channel, last_data1_byte, last_data2_byte);
 	  //	  Serial.print(din_midi_debug_message);
+	  if (din_midi_cc_cbk) {
+	    din_midi_cc_cbk(channel, last_data1_byte, last_data2_byte);
+	  }
 	  
 	  last_status_byte = 0;
 	  last_data1_byte = 0;

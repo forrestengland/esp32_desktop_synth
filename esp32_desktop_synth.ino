@@ -126,12 +126,7 @@ void setup() {
 
 void loop() {
 
-	while (din_midi_available()) {
-
-		unsigned char data = din_midi_read();
-
-		din_midi_write(data);
-	}
+	din_midi_loop();
 
 	pots_loop();
 

@@ -212,3 +212,12 @@ unsigned char din_midi_read() {
 void din_midi_write(unsigned char data) {
   Serial2.write(data);
 }
+
+void din_midi_loop() {
+
+  while (din_midi_available()) {
+    din_midi_read();
+    //    unsigned char data = din_midi_read();
+    //    din_midi_write(data);
+  }
+}

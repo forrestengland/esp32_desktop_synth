@@ -102,37 +102,70 @@ void wavetable_osc_process(wavetable_osc * osc) {
 
 }
 
-float wavetable_osc_get_sample(wavetable_osc * osc) {
+float wavetable_osc_polyblep(float t, float dt) {
 
-  int index = (int)osc->phase;
-  float fraction = osc->phase - index;
+  if (dt <= 0.0f) return 0.0f;
 
-  int nextIndex = index + 1;
-
-  if (nextIndex >= WAVETABLE_OSC_SIZE) {
-    nextIndex = 0;
+  if (t < dt) {
+    t /= dt;
+    return (t + t) - (t * t) - 1.0f;
   }
 
-  float* table;
+  if (t > 1.0f - dt) {
+    t = (t - 1.0f) / dt;
+    return (t * t) + (t + t) + 1.0f;
+  }
 
-  switch (osc->current_waveform) {
-  case WAVETABLE_OSC_WAVEFORM_SQUARE:
-    table = wavetable_osc_square_table;
-    break;
+  return 0.0f;
+}
 
-  case WAVETABLE_OSC_WAVEFORM_TRIANGLE:
-    table = wavetable_osc_triangle_table;
-    break;
+float wavetable_osc_get_sample(wavetable_osc * osc) {
 
-  case WAVETABLE_OSC_WAVEFORM_SAW:
-  default:
-    table = wavetable_osc_saw_table;
-    break;
-  }  
+  float t = osc->phase / WAVETABLE_OSC_SIZE;
 
-  float sample = table[index] +
-      (table[nextIndex] - table[index]) * fraction;
+  // Normalized phase increment
+  float dt = osc->phase_increment / WAVETABLE_OSC_SIZE;
 
+  float sample = 0.0f;
+
+  if (osc->current_waveform == WAVETABLE_OSC_WAVEFORM_SAW) {
+
+    // Naive sawtooth
+    sample = (2.0f * t) - 1.0f;
+
+    // PolyBLEP correction at discontinuity
+    sample -= wavetable_osc_polyblep(t, dt);
+
+  } else if (osc->current_waveform == WAVETABLE_OSC_WAVEFORM_SQUARE) {
+
+    sample = (t < 0.5f) ? 1.0f : -1.0f;
+
+    // Correct rising edge
+    sample += wavetable_osc_polyblep(t, dt);
+
+    // Correct falling edge
+    float t2 = t + 0.5f;
+    if (t2 >= 1.0f) t2 -= 1.0f;
+
+    sample -= wavetable_osc_polyblep(t2, dt);
+
+  } else {
+
+    // Existing triangle wavetable with interpolation
+    int index = (int)osc->phase;
+    float fraction = osc->phase - index;
+
+    int nextIndex = index + 1;
+    if (nextIndex >= WAVETABLE_OSC_SIZE) {
+      nextIndex = 0;
+    }
+
+    sample = wavetable_osc_triangle_table[index] +
+      (wavetable_osc_triangle_table[nextIndex] -
+       wavetable_osc_triangle_table[index]) * fraction;
+  }
+
+  // Advance oscillator phase
   osc->phase += osc->phase_increment;
 
   while (osc->phase >= WAVETABLE_OSC_SIZE) {

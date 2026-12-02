@@ -18,20 +18,44 @@ void on_enc_turn(int enc, int pos) {
 			item = MENU_ITEM_COUNT - 1;
 		}
 		oled_set_selected_menu(item);
-	}
+	} else if (oled_current_screen() == screens_looper) {
+
+    if (enc == 1) {
+      // Looper setting adjustment will go here.
+    }
+
+  }
 }
 
 void on_enc_btn(int enc, int state) {
-	Serial.printf("encoder btn: %d, %d\n", enc, state);
-	if (enc == 0 && state == 1) {
-		if (oled_current_screen() != screens_menu) {
-			oled_set_current_screen(screens_menu);
-		} else {
-			if (menu_selected == menu_item_scope) {
-				oled_set_current_screen(screens_scope);
-			}
-		}
-	}
+
+  // Buttons are active LOW.
+  if (state != LOW) return;
+
+  if (enc == 0) {
+
+    if (oled_current_screen() != screens_menu) {
+
+      oled_set_current_screen(screens_menu);
+
+    } else {
+
+      if (menu_selected == menu_item_scope) {
+        oled_set_current_screen(screens_scope);
+      }
+      else if (menu_selected == menu_item_looper) {
+        oled_set_current_screen(screens_looper);
+      }
+
+    }
+
+  } else if (enc == 1) {
+
+    if (oled_current_screen() == screens_looper) {
+      // Looper selection will go here.
+    }
+
+  }
 }
 
 void on_din_noteon(uint8_t channel, uint8_t note, uint8_t vel) {

@@ -12,8 +12,9 @@
 // ----------- screens ------------
 
 enum oled_screens {
-  screens_menu,  
-  screens_scope
+  screens_menu,
+  screens_scope,
+  screens_looper
 };
 
 oled_screens screen = screens_scope;
@@ -22,7 +23,8 @@ oled_screens screen = screens_scope;
 
 enum menu_items {
   menu_item_scope,
-  menu_item_synth
+  menu_item_synth,
+  menu_item_looper
 };
 
 typedef struct {
@@ -30,8 +32,14 @@ typedef struct {
 } oled_menu_item;
 
 int menu_selected = 0;
-#define MENU_ITEM_COUNT 2
-oled_menu_item menu_items[MENU_ITEM_COUNT] = {{"Scope"}, {"Synth"}};
+
+#define MENU_ITEM_COUNT 3
+
+oled_menu_item menu_items[MENU_ITEM_COUNT] = {
+  {"Scope"},
+  {"Synth"},
+  {"Looper"}
+};
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1, 400000UL, 400000UL);
 
@@ -89,6 +97,26 @@ void oled_init() {
   delay(2000);
 }
 
+void oled_draw_looper() {
+
+  display.setTextColor(SSD1306_WHITE);
+
+  display.setCursor(0, 0);
+  display.print("MIDI LOOPER");
+
+  display.setCursor(0, 16);
+  display.print("Length: 4 bars");
+
+  display.setCursor(0, 28);
+  display.print("Tempo: 120 BPM");
+
+  display.setCursor(0, 40);
+  display.print("Metro: ON");
+
+  display.setCursor(0, 54);
+  display.print("READY");
+}
+
 void oled_loop() {
 
   display.clearDisplay();
@@ -112,6 +140,10 @@ void oled_loop() {
       display.setCursor(0, m * 8);
       display.print(menu_items[m].label);
     }
+  } else if (screen == screens_looper) {
+
+    oled_draw_looper();
+
   }
 
   display.display();

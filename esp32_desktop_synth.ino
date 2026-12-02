@@ -8,58 +8,97 @@
 #include "encoders.h"
 #include "buttons.h"
 #include "usb_midi.h"
+#include "midi_looper.h"
 
 void on_enc_turn(int enc, int pos) {
-	Serial.printf("encoder turned: %d, %d\n", enc, pos);
-	if (oled_current_screen() == screens_menu) {
-		int item = oled_selected_menu() + pos;
-		if (item < 0) item = 0;
-		if (item >= MENU_ITEM_COUNT) {
-			item = MENU_ITEM_COUNT - 1;
-		}
-		oled_set_selected_menu(item);
-	} else if (oled_current_screen() == screens_looper) {
 
-    if (enc == 1) {
-      // Looper setting adjustment will go here.
+    if (oled_current_screen() == screens_menu) {
+        int item = oled_selected_menu() + pos;
+
+        if (item < 0) item = 0;
+        if (item >= MENU_ITEM_COUNT) item = MENU_ITEM_COUNT - 1;
+
+        oled_set_selected_menu(item);
+        return;
     }
 
-  }
+    if (oled_current_screen() == screens_looper) {
+
+        if (enc == 0) {
+            looper_selected_item += pos;
+
+            if (looper_selected_item < 0)
+                looper_selected_item = 0;
+
+            if (looper_selected_item > 3)
+                looper_selected_item = 3;
+        } else if (enc == 1) {
+					if (looper_selected_item == 0) {
+						looper_length_bars += pos;
+
+						if (looper_length_bars < 1) looper_length_bars = 1;
+						if (looper_length_bars > 4) looper_length_bars = 4;
+
+						midi_looper_set_length(looper_length_bars);
+					}
+					else if (looper_selected_item == 1) {
+						looper_tempo += pos;
+
+						if (looper_tempo < 40) looper_tempo = 40;
+						if (looper_tempo > 240) looper_tempo = 240;
+
+						midi_looper_set_tempo(looper_tempo);
+					}
+				}
+    }
 }
 
 void on_enc_btn(int enc, int state) {
 
-  // Buttons are active LOW.
-  if (state != LOW) return;
+    // Only respond to button presses, not releases.
+    if (state != LOW)
+        return;
 
-  if (enc == 0) {
+    if (oled_current_screen() == screens_menu) {
 
-    if (oled_current_screen() != screens_menu) {
+        if (enc == 0) {
+            if (menu_selected == menu_item_scope) {
+                oled_set_current_screen(screens_scope);
+            }
+            else if (menu_selected == menu_item_looper) {
+                looper_selected_item = 0;
+                oled_set_current_screen(screens_looper);
+            }
+        }
 
-      oled_set_current_screen(screens_menu);
-
-    } else {
-
-      if (menu_selected == menu_item_scope) {
-        oled_set_current_screen(screens_scope);
-      }
-      else if (menu_selected == menu_item_looper) {
-        oled_set_current_screen(screens_looper);
-      }
-
+        return;
     }
-
-  } else if (enc == 1) {
 
     if (oled_current_screen() == screens_looper) {
-      // Looper selection will go here.
-    }
 
-  }
+        // Encoder 1 returns to the main menu.
+        if (enc == 0) {
+            oled_set_current_screen(screens_menu);
+        }
+
+        // Encoder 2 toggles the selected option.
+				else if (enc == 1) {
+					if (looper_selected_item == 2) {
+						looper_metronome = !looper_metronome;
+						midi_looper_set_metronome(looper_metronome);
+					}
+					else if (looper_selected_item == 3) {
+						midi_looper_toggle_transport();
+					}
+				}
+		} else if (enc == 0) {
+        oled_set_current_screen(screens_menu);
+    }
 }
 
 void on_din_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
-	audio_set_note(note, vel);
+    audio_set_note(note, vel);  // Live monitoring
+    midi_looper_record_note(channel, note, vel);
 }
 
 void on_din_pitchbend(uint8_t channel, float val) {
@@ -120,6 +159,11 @@ void setup() {
 
   Serial.println("ESP32-S3 MIDI test");
 
+	midi_looper_init();
+	midi_looper_set_tempo(looper_tempo);
+	midi_looper_set_length(looper_length_bars);
+	midi_looper_set_metronome(looper_metronome);	
+
 	din_midi_init();
 
 	Serial.println("DIN MIDI input ready");
@@ -154,16 +198,12 @@ void setup() {
 }
 
 void loop() {
+    midi_looper_loop();
 
-	din_midi_loop();
-
-	pots_loop();
-
-	oled_loop();
-
-	encoders_loop();
-
-	buttons_loop();
-
-	usb_midi_loop();
+    din_midi_loop();
+    pots_loop();
+    oled_loop();
+    encoders_loop();
+    buttons_loop();
+    usb_midi_loop();
 }

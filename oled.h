@@ -5,6 +5,8 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
+#include "midi_looper.h"
+
 #define I2C_SDA 11
 #define I2C_SCL 12
 #define OLED_ADDRESS 0x3C
@@ -40,6 +42,11 @@ oled_menu_item menu_items[MENU_ITEM_COUNT] = {
   {"Synth"},
   {"Looper"}
 };
+
+int looper_length_bars = 4;
+int looper_tempo = 120;
+bool looper_metronome = true;
+int looper_selected_item = 0;
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1, 400000UL, 400000UL);
 
@@ -98,23 +105,67 @@ void oled_init() {
 }
 
 void oled_draw_looper() {
-
   display.setTextColor(SSD1306_WHITE);
+  display.setTextSize(1);
 
   display.setCursor(0, 0);
   display.print("MIDI LOOPER");
 
-  display.setCursor(0, 16);
-  display.print("Length: 4 bars");
+  display.drawLine(0, 10, 127, 10, SSD1306_WHITE);
 
-  display.setCursor(0, 28);
-  display.print("Tempo: 120 BPM");
+  const char* labels[] = {
+    "Length",
+    "Tempo",
+    "Metronome",
+    "Transport"
+  };  
 
-  display.setCursor(0, 40);
-  display.print("Metro: ON");
+  char value[20];
 
-  display.setCursor(0, 54);
-  display.print("READY");
+  for (int i = 0; i < 4; i++) {
+    int y = 13 + i * 11;
+
+    // Keep your existing row highlighting and label drawing here.
+    if (i == looper_selected_item) {
+      display.fillRect(0, y, 128, 8, SSD1306_WHITE);
+      display.setTextColor(SSD1306_BLACK);
+    } else {
+      display.setTextColor(SSD1306_WHITE);
+    }
+    display.setCursor(0, y);
+    display.print(labels[i]);
+
+    display.setCursor(88, y);
+
+    if (i == 0) {
+      snprintf(value, sizeof(value), "%d BAR", looper_length_bars);
+    }
+    else if (i == 1) {
+      snprintf(value, sizeof(value), "%d", looper_tempo);
+    }
+    else if (i == 2) {
+      snprintf(value, sizeof(value), "%s",
+	       looper_metronome ? "ON" : "OFF");
+    }
+    else {
+      switch (midi_looper_get_state()) {
+      case MIDI_LOOPER_STOPPED:
+	snprintf(value, sizeof(value), "READY");
+	break;
+      case MIDI_LOOPER_ARMED:
+	snprintf(value, sizeof(value), "ARMED");
+	break;
+      case MIDI_LOOPER_RECORDING:
+	snprintf(value, sizeof(value), "REC");
+	break;
+      case MIDI_LOOPER_PLAYING:
+	snprintf(value, sizeof(value), "PLAY");
+	break;
+      }
+    }
+
+    display.print(value);
+  }  
 }
 
 void oled_loop() {

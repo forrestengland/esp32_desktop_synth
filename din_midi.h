@@ -27,10 +27,12 @@ char din_midi_debug_message[DIN_MIDI_DEBUG_MESSAGE_SIZE];
 typedef void (*din_midi_note_callback)(uint8_t channel, uint8_t note, uint8_t vel);
 typedef void (*din_midi_pitch_callback)(uint8_t channel, float value);
 typedef void (*din_midi_control_callback)(uint8_t channel, uint8_t ccnum, uint8_t value);
+typedef void (*din_midi_realtime_callback)(uint8_t message); // clock messages
 
 din_midi_note_callback din_midi_noteon_cbk = 0;
 din_midi_pitch_callback din_midi_pitchbend_cbk = 0;
 din_midi_control_callback din_midi_cc_cbk = 0;
+din_midi_realtime_callback din_midi_realtime_cbk = 0;
 
 void din_midi_set_control_callback(din_midi_control_callback cbk) {
   din_midi_cc_cbk = cbk;
@@ -42,6 +44,10 @@ void din_midi_set_noteon_callback(din_midi_note_callback cbk) {
 
 void din_midi_set_pitchbend_callback(din_midi_pitch_callback cbk) {
   din_midi_pitchbend_cbk = cbk;
+}
+
+void din_midi_set_realtime_callback(din_midi_realtime_callback cbk) {
+    din_midi_realtime_cbk = cbk;
 }
 
 // start midi din
@@ -59,8 +65,28 @@ unsigned char din_midi_read() {
 
   unsigned char midi_byte = Serial2.read();
 
-  int is_status_byte = (midi_byte & (1U << 7)) != 0;
-  if (is_status_byte) {
+  // MIDI real-time messages (0xF8-0xFF) can occur
+  // anywhere in a MIDI message. Handle them immediately
+  // without disturbing the current parser state.
+  if (midi_byte >= 0xF8) {
+
+    if (din_midi_realtime_cbk) {
+      switch (midi_byte) {
+      case 0xF8: // MIDI Clock
+      case 0xFA: // Start
+      case 0xFB: // Continue
+      case 0xFC: // Stop
+	din_midi_realtime_cbk(midi_byte);
+	break;
+      }
+    }
+
+    return midi_byte;
+  }
+
+  int is_status_byte = (midi_byte & (1U << 7)) != 0;  
+
+ if (is_status_byte) {
     //    snprintf(din_midi_debug_message, DIN_MIDI_DEBUG_MESSAGE_SIZE,
     //	     "din_midi: got status byte 0x%02x\n", midi_byte);
     last_status_byte = midi_byte;

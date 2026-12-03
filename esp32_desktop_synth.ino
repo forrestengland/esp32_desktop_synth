@@ -49,20 +49,22 @@ void on_enc_turn(int enc, int pos) {
 
 				midi_looper_set_tempo(looper_tempo);
 			}
-		}
+		} 	
 	} else if (oled_current_screen() == screens_midi) {
 
 		if (enc == 0) {
 			midi_selected_item = 0;
 		}
 		else if (enc == 1) {
-			midi_clock_source += pos;
+			int new_source = midi_clock_source + pos;
 
-			if (midi_clock_source < MIDI_CLOCK_INTERNAL)
-				midi_clock_source = MIDI_CLOCK_INTERNAL;
+			if (new_source < MIDI_CLOCK_INTERNAL)
+				new_source = MIDI_CLOCK_INTERNAL;
 
-			if (midi_clock_source > MIDI_CLOCK_EXTERNAL)
-				midi_clock_source = MIDI_CLOCK_EXTERNAL;
+			if (new_source > MIDI_CLOCK_EXTERNAL)
+				new_source = MIDI_CLOCK_EXTERNAL;
+
+			midi_looper_set_clock_source(new_source);
 		}
 	}
 }
@@ -125,6 +127,37 @@ void on_din_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
 void on_din_pitchbend(uint8_t channel, float val) {
 	audio_set_pitchbend(val);
 }
+
+uint32_t din_clock_count = 0;
+
+/* void on_din_realtime(uint8_t message) {
+    switch (message) {
+    case 0xF8:
+        din_clock_count++;
+
+        // Print once per quarter note (24 clock pulses).
+        if (din_clock_count % 24 == 0) {
+            Serial.printf(
+                "DIN MIDI CLOCK: beat %lu\n",
+                din_clock_count / 24
+            );
+        }
+        break;
+
+    case 0xFA:
+        din_clock_count = 0;
+        Serial.println("DIN MIDI START");
+        break;
+
+    case 0xFB:
+        Serial.println("DIN MIDI CONTINUE");
+        break;
+
+    case 0xFC:
+        Serial.println("DIN MIDI STOP");
+        break;
+    }
+		} */
 
 void on_usb_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
 	Serial.printf("got usb note on %d %d\n", note, vel);
@@ -205,6 +238,7 @@ void setup() {
 	din_midi_set_noteon_callback(on_din_noteon);
 	din_midi_set_pitchbend_callback(on_din_pitchbend);
 	din_midi_set_control_callback(on_din_cc);
+	din_midi_set_realtime_callback(midi_looper_midi_clock_message);	
 
 	usb_midi_set_noteon_callback(on_usb_noteon);
 	usb_midi_set_pitchbend_callback(on_usb_pitchbend);

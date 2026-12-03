@@ -49,12 +49,6 @@ int looper_tempo = 120;
 bool looper_metronome = true;
 int looper_selected_item = 0;
 
-enum midi_clock_sources {
-  MIDI_CLOCK_INTERNAL,
-  MIDI_CLOCK_EXTERNAL
-};
-
-int midi_clock_source = MIDI_CLOCK_INTERNAL;
 int midi_selected_item = 0;
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1, 400000UL, 400000UL);

@@ -15,7 +15,7 @@ typedef void (*usb_midi_control_callback)(uint8_t channel, uint8_t cc, uint8_t v
 
 usb_midi_note_callback usb_midi_noteon_cbk = 0;
 usb_midi_pitch_callback usb_midi_pitchbend_cbk = 0;
-usb_midi_control_callback usb_midi_cc_cbk;
+usb_midi_control_callback usb_midi_cc_cbk = 0;
 
 void usb_midi_set_noteon_callback(usb_midi_note_callback cbk) {
   usb_midi_noteon_cbk = cbk;
@@ -29,22 +29,45 @@ void usb_midi_set_control_callback(usb_midi_control_callback cbk) {
   usb_midi_cc_cbk = cbk;
 }
 
+static bool wasConnected = false;
+static uint32_t ignoreUntil = 0;
+
 void usb_midi_process() {
 
   midiHandler.task();
 
-  const auto& queue = midiHandler.getQueue();
+  bool connected = usbHost.isConnected();
+  if (connected && !wasConnected) {
+    ignoreUntil = millis() + 500;          // settle window on every (re)connect
+  } else if (!connected && wasConnected) {
+    for (int n = 0; n < 128; n++) audio_note_off(n);   // avoid stuck notes on unplug
+    audio_set_pitchbend(0.0f);
+  }
+  wasConnected = connected;
 
+  const auto& queue = midiHandler.getQueue();
   for (const auto& ev : queue) {
-    // Each queued event should be processed only once
-    if (ev.index <= lastEventIndex) {
-      continue;
-    }
+
+    if (ev.index <= lastEventIndex) continue;
+    
     lastEventIndex = ev.index;
+
+    if (millis() < ignoreUntil) continue;  // still consumed, just not acted on
+
+    // MIDI data bytes must have bit 7 clear; anything else is a parse error
+    if (ev.noteNumber > 127 || ev.velocity7 > 127) continue;
+
+    /*    static uint32_t firstEventMs = 0;
+    uint32_t now = millis();
+    if (firstEventMs == 0) firstEventMs = now;
+    if (now - firstEventMs < 500) continue;   // discard enumeration noise     */
+
+    Serial.printf("ev idx=%llu status=%02X note=%u vel=%u t=%lu\n",
+		  (unsigned long long)ev.index, ev.statusCode,
+		  ev.noteNumber, ev.velocity7, millis());    
 
     uint8_t status = ev.statusCode & 0xF0;
 
-    // Ignore all events except Note On and Note Off
     if (status != 0x90 && status != 0x80 && status != 0xb0 && status != 0xe0) {
       continue;
     }
@@ -54,18 +77,25 @@ void usb_midi_process() {
     int note = ev.noteNumber;
     int velocity = ev.velocity7;
 
-    if (note < 0 || note > 127) {
-      continue;
-    }
-
     if (status == 0x90) { // note on
+
+      if (note < 0 || note > 127) {
+	continue;
+      }
+
       //      if (velocity > 0) {
 	//      char str[128];
       //      sprintf(str, "usb midi note on: chan %d, note %d, vel %d\n",
       //	      channel, note, velocity);
       //      Serial.print(str);
       if (usb_midi_noteon_cbk) usb_midi_noteon_cbk(channel, note, velocity);
+      
     } else if (status == 0x80) { // note off
+
+      if (note < 0 || note > 127) {
+	continue;
+      }
+
       //      char str[128];
       //      sprintf(str, "usb midi note off: chan %d, note %d\n",
       //	      channel, note);
@@ -86,7 +116,7 @@ void usb_midi_process() {
 	: (signedBend / 8192.0f);
 
       // low 4 bits of status byte are midi channel
-      int channel = ev.statusCode & 0x0F;
+      //      int channel = ev.statusCode & 0x0F;
 
       // have complete pitch bend message.
       //	  snprintf(din_midi_debug_message, DIN_MIDI_DEBUG_MESSAGE_SIZE,

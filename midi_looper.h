@@ -38,6 +38,7 @@ static midi_looper_event looper_events[MIDI_LOOPER_MAX_EVENTS];
 
 static bool looper_active_notes[128] = { false };
 static uint8_t looper_active_note_channels[128] = { 0 };
+static uint8_t looper_active_note_velocities[128] = { 0 };
 
 static uint16_t looper_event_count = 0;
 static uint16_t looper_play_index = 0;
@@ -280,7 +281,7 @@ static void midi_looper_arm_recording() {
     looper_event_count = 0;
     looper_play_index = 0;
 
-    midi_looper_clear_active_notes();
+    //    midi_looper_clear_active_notes();
 
     looper_state = MIDI_LOOPER_ARMED;
 }
@@ -312,25 +313,26 @@ static void midi_looper_record_note(
     uint8_t note,
     uint8_t velocity
 ) {
+    if (note >= 128)
+        return;
 
+    // Always track incoming note state.
+    if (velocity > 0) {
+        looper_active_notes[note] = true;
+        looper_active_note_channels[note] = channel;
+        looper_active_note_velocities[note] = velocity;
+    }
+    else {
+        looper_active_notes[note] = false;
+    }
+
+    // Only record events while recording.
     if (looper_state != MIDI_LOOPER_RECORDING)
         return;
 
     if (midi_clock_source == MIDI_CLOCK_EXTERNAL &&
         !looper_external_running)
         return;
-
-    if (note >= 128)
-        return;
-
-    // Track currently held notes.
-    if (velocity > 0) {
-        looper_active_notes[note] = true;
-        looper_active_note_channels[note] = channel;
-    }
-    else {
-        looper_active_notes[note] = false;
-    }
 
     if (looper_event_count >= MIDI_LOOPER_MAX_EVENTS) {
         looper_record_overflows++;
@@ -495,12 +497,30 @@ static void midi_looper_loop() {
     // Wait for the next bar boundary before recording.
     if (looper_state == MIDI_LOOPER_ARMED) {
 
-        if ((int32_t)(now_q8 - looper_record_start_q8) >= 0) {
+      if ((int32_t)(now_q8 - looper_record_start_q8) >= 0) {
 
-            looper_record_start_q8 = now_q8;
-            looper_state = MIDI_LOOPER_RECORDING;
+        looper_record_start_q8 = now_q8;
+        looper_state = MIDI_LOOPER_RECORDING;
+
+        // Capture notes already being held.
+        for (int note = 0; note < 128; note++) {
+
+	  if (looper_active_notes[note]) {
+
+	    if (looper_event_count < MIDI_LOOPER_MAX_EVENTS) {
+
+	      midi_looper_event &event =
+		looper_events[looper_event_count++];
+
+	      event.time_q8 = 0;
+	      event.channel = looper_active_note_channels[note];
+	      event.note = note;
+	      event.velocity = looper_active_note_velocities[note];
+	    }
+	  }
         }
-    }
+      }
+    }    
 
     // Automatically finish after the selected number of bars.
     if (looper_state == MIDI_LOOPER_RECORDING) {

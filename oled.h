@@ -12,21 +12,21 @@
 #define OLED_ADDRESS 0x3C
 
 // ----------- screens ------------
-
 enum oled_screens {
   screens_menu,
   screens_scope,
-  screens_looper
+  screens_looper,
+  screens_midi
 };
 
 oled_screens screen = screens_scope;
 
 // ------------ menu -------------
-
 enum menu_items {
   menu_item_scope,
   menu_item_synth,
-  menu_item_looper
+  menu_item_looper,
+  menu_item_midi
 };
 
 typedef struct {
@@ -35,18 +35,27 @@ typedef struct {
 
 int menu_selected = 0;
 
-#define MENU_ITEM_COUNT 3
+#define MENU_ITEM_COUNT 4
 
 oled_menu_item menu_items[MENU_ITEM_COUNT] = {
   {"Scope"},
   {"Synth"},
-  {"Looper"}
+  {"Looper"},
+  {"MIDI"}
 };
 
 int looper_length_bars = 4;
 int looper_tempo = 120;
 bool looper_metronome = true;
 int looper_selected_item = 0;
+
+enum midi_clock_sources {
+  MIDI_CLOCK_INTERNAL,
+  MIDI_CLOCK_EXTERNAL
+};
+
+int midi_clock_source = MIDI_CLOCK_INTERNAL;
+int midi_selected_item = 0;
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1, 400000UL, 400000UL);
 
@@ -168,6 +177,42 @@ void oled_draw_looper() {
   }  
 }
 
+void oled_draw_midi() {
+  display.setTextColor(SSD1306_WHITE);
+  display.setTextSize(1);
+
+  display.setCursor(0, 0);
+  display.print("MIDI SETTINGS");
+
+  display.drawLine(0, 10, 127, 10, SSD1306_WHITE);
+
+  const char* labels[] = {
+    "Clock"
+  };
+
+  const char* clock_names[] = {
+    "INTERNAL",
+    "EXTERNAL"
+  };
+
+  for (int i = 0; i < 1; i++) {
+    int y = 16 + i * 12;
+
+    if (i == midi_selected_item) {
+      display.fillRect(0, y, 128, 8, SSD1306_WHITE);
+      display.setTextColor(SSD1306_BLACK);
+    } else {
+      display.setTextColor(SSD1306_WHITE);
+    }
+
+    display.setCursor(0, y);
+    display.print(labels[i]);
+
+    display.setCursor(75, y);
+    display.print(clock_names[midi_clock_source]);
+  }
+}
+
 void oled_loop() {
 
   display.clearDisplay();
@@ -195,6 +240,8 @@ void oled_loop() {
 
     oled_draw_looper();
 
+  } else if (screen == screens_midi) {
+    oled_draw_midi();
   }
 
   display.display();

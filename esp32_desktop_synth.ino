@@ -12,88 +12,109 @@
 
 void on_enc_turn(int enc, int pos) {
 
-    if (oled_current_screen() == screens_menu) {
-        int item = oled_selected_menu() + pos;
+	if (oled_current_screen() == screens_menu) {
+		int item = oled_selected_menu() + pos;
 
-        if (item < 0) item = 0;
-        if (item >= MENU_ITEM_COUNT) item = MENU_ITEM_COUNT - 1;
+		if (item < 0) item = 0;
+		if (item >= MENU_ITEM_COUNT) item = MENU_ITEM_COUNT - 1;
 
-        oled_set_selected_menu(item);
-        return;
-    }
+		oled_set_selected_menu(item);
+		return;
+	}
 
-    if (oled_current_screen() == screens_looper) {
+	if (oled_current_screen() == screens_looper) {
 
-        if (enc == 0) {
-            looper_selected_item += pos;
+		if (enc == 0) {
+			looper_selected_item += pos;
 
-            if (looper_selected_item < 0)
-                looper_selected_item = 0;
+			if (looper_selected_item < 0)
+				looper_selected_item = 0;
 
-            if (looper_selected_item > 3)
-                looper_selected_item = 3;
-        } else if (enc == 1) {
-					if (looper_selected_item == 0) {
-						looper_length_bars += pos;
+			if (looper_selected_item > 3)
+				looper_selected_item = 3;
+		} else if (enc == 1) {
+			if (looper_selected_item == 0) {
+				looper_length_bars += pos;
 
-						if (looper_length_bars < 1) looper_length_bars = 1;
-						if (looper_length_bars > 4) looper_length_bars = 4;
+				if (looper_length_bars < 1) looper_length_bars = 1;
+				if (looper_length_bars > 4) looper_length_bars = 4;
 
-						midi_looper_set_length(looper_length_bars);
-					}
-					else if (looper_selected_item == 1) {
-						looper_tempo += pos;
+				midi_looper_set_length(looper_length_bars);
+			}
+			else if (looper_selected_item == 1) {
+				looper_tempo += pos;
 
-						if (looper_tempo < 40) looper_tempo = 40;
-						if (looper_tempo > 240) looper_tempo = 240;
+				if (looper_tempo < 40) looper_tempo = 40;
+				if (looper_tempo > 240) looper_tempo = 240;
 
-						midi_looper_set_tempo(looper_tempo);
-					}
-				}
-    }
+				midi_looper_set_tempo(looper_tempo);
+			}
+		}
+	} else if (oled_current_screen() == screens_midi) {
+
+		if (enc == 0) {
+			midi_selected_item = 0;
+		}
+		else if (enc == 1) {
+			midi_clock_source += pos;
+
+			if (midi_clock_source < MIDI_CLOCK_INTERNAL)
+				midi_clock_source = MIDI_CLOCK_INTERNAL;
+
+			if (midi_clock_source > MIDI_CLOCK_EXTERNAL)
+				midi_clock_source = MIDI_CLOCK_EXTERNAL;
+		}
+	}
 }
 
 void on_enc_btn(int enc, int state) {
 
-    // Only respond to button presses, not releases.
-    if (state != LOW)
-        return;
+	// Only respond to button presses, not releases.
+	if (state != LOW)
+		return;
 
-    if (oled_current_screen() == screens_menu) {
+	if (oled_current_screen() == screens_menu) {
 
-        if (enc == 0) {
-            if (menu_selected == menu_item_scope) {
-                oled_set_current_screen(screens_scope);
-            }
-            else if (menu_selected == menu_item_looper) {
-                looper_selected_item = 0;
-                oled_set_current_screen(screens_looper);
-            }
-        }
+		if (enc == 0) {
+			if (menu_selected == menu_item_scope) {
+				oled_set_current_screen(screens_scope);
+			}
+			else if (menu_selected == menu_item_looper) {
+				looper_selected_item = 0;
+				oled_set_current_screen(screens_looper);
+			} else if (menu_selected == menu_item_midi) {
+				midi_selected_item = 0;
+				oled_set_current_screen(screens_midi);
+			}
+		}
 
-        return;
-    }
+		return;
+	}
 
-    if (oled_current_screen() == screens_looper) {
+	if (oled_current_screen() == screens_looper) {
 
-        // Encoder 1 returns to the main menu.
-        if (enc == 0) {
-            oled_set_current_screen(screens_menu);
-        }
+		// Encoder 1 returns to the main menu.
+		if (enc == 0) {
+			oled_set_current_screen(screens_menu);
+		}
 
-        // Encoder 2 toggles the selected option.
-				else if (enc == 1) {
-					if (looper_selected_item == 2) {
-						looper_metronome = !looper_metronome;
-						midi_looper_set_metronome(looper_metronome);
-					}
-					else if (looper_selected_item == 3) {
-						midi_looper_toggle_transport();
-					}
-				}
-		} else if (enc == 0) {
+		// Encoder 2 toggles the selected option.
+		else if (enc == 1) {
+			if (looper_selected_item == 2) {
+				looper_metronome = !looper_metronome;
+				midi_looper_set_metronome(looper_metronome);
+			}
+			else if (looper_selected_item == 3) {
+				midi_looper_toggle_transport();
+			}
+		}
+	} else if (oled_current_screen() == screens_midi) {
+    if (enc == 0) {
         oled_set_current_screen(screens_menu);
     }
+	} else if (enc == 0) {
+		oled_set_current_screen(screens_menu);
+	}
 }
 
 void on_din_noteon(uint8_t channel, uint8_t note, uint8_t vel) {

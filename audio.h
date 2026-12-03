@@ -66,6 +66,79 @@ float env_filter_depth = 0.0f;
 
 #define OUTPUT_DRIVE 1.0f
 
+
+// --------------------------------------------------
+// Metronome audio renderer
+// --------------------------------------------------
+
+static portMUX_TYPE metronomeMux = portMUX_INITIALIZER_UNLOCKED;
+
+static volatile bool metronome_pending_click = false;
+static volatile bool metronome_pending_accent = false;
+
+// Audio-task-only variables
+static float metronome_phase = 0.0f;
+static float metronome_phase_increment = 0.0f;
+static float metronome_envelope = 0.0f;
+static float metronome_amplitude = 0.0f;
+
+// Called from the main loop when a beat occurs.
+void audio_metronome_trigger(bool accent) {
+    portENTER_CRITICAL(&metronomeMux);
+
+    metronome_pending_accent = accent;
+    metronome_pending_click = true;
+
+    portEXIT_CRITICAL(&metronomeMux);
+}
+
+// Called once at the beginning of each audio block.
+static void audio_metronome_begin_block() {
+    bool trigger = false;
+    bool accent = false;
+
+    portENTER_CRITICAL(&metronomeMux);
+
+    if (metronome_pending_click) {
+        trigger = true;
+        accent = metronome_pending_accent;
+        metronome_pending_click = false;
+    }
+
+    portEXIT_CRITICAL(&metronomeMux);
+
+    if (trigger) {
+        float frequency = accent ? 1800.0f : 1200.0f;
+
+        metronome_phase = 0.0f;
+        metronome_phase_increment =
+            6.2831853f * frequency / SAMPLE_RATE;
+
+        metronome_envelope = 1.0f;
+        metronome_amplitude = accent ? 0.32f : 0.19f;
+    }
+}
+
+// Called once per audio sample.
+static float audio_metronome_process_sample() {
+    if (metronome_envelope < 0.001f)
+        return 0.0f;
+
+    float sample =
+        sinf(metronome_phase) *
+        metronome_envelope *
+        metronome_amplitude;
+
+    metronome_phase += metronome_phase_increment;
+
+    if (metronome_phase >= 6.2831853f)
+        metronome_phase -= 6.2831853f;
+
+    metronome_envelope *= 0.994f;
+
+    return sample;
+}
+
 // Cubic soft clipper: smooth, no divide, output is exactly +/-1 for |x| >= 1.5
 static inline float soft_clip(float x) {
   if (x >= 1.5f)  return 1.0f;
@@ -279,13 +352,15 @@ void audioTask(void* parameter) {
 	
   int16_t buffer[BLOCK_FRAMES * 2];
 
-  static int samples_per_control_rate = SAMPLE_RATE / CONTROL_RATE;
+  static int samples_per_control_rate = SAMPLE_RATE / CONTROL_RATE;  
 
   for (;;) {
 
     for (int v=0; v<VOICES; v++) {
       resonant_lpf_process_setup(&voice[v].filter);
     }
+
+    audio_metronome_begin_block();    
 
     for (int i = 0; i < BLOCK_FRAMES; i++) {
 
@@ -328,7 +403,9 @@ void audioTask(void* parameter) {
 	sample += resonant_lpf_process(&voice[v].filter, s);
       }
 
-      sample = soft_clip(sample * OUTPUT_DRIVE * voice_amp);
+      float metronome_sample = audio_metronome_process_sample();
+
+      sample = soft_clip(sample * OUTPUT_DRIVE * voice_amp + metronome_sample);      
 
       if (sample > 1.0) sample = 1.0;
       if (sample < -1.0) sample = -1.0;

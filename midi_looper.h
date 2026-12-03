@@ -1,7 +1,8 @@
-
 #pragma once
 
 #include <Arduino.h>
+
+#include "audio.h"
 
 // Keep this buffer fixed-size: no heap allocation while recording.
 #define MIDI_LOOPER_MAX_EVENTS 1024
@@ -39,6 +40,8 @@ static uint32_t looper_play_cycle = 0;
 
 static uint32_t looper_record_overflows = 0;
 
+static uint32_t looper_last_beat = 0;
+
 static uint32_t midi_looper_bar_duration() {
     // Four beats per bar.
     return 60000000UL * 4UL / looper_bpm;
@@ -48,6 +51,7 @@ static void midi_looper_init() {
     looper_clock_epoch = micros();
     looper_event_count = 0;
     looper_play_index = 0;
+    looper_last_beat = 0;
     looper_state = MIDI_LOOPER_STOPPED;
 }
 
@@ -152,9 +156,29 @@ static void midi_looper_record_note(
     event.velocity = velocity;
 }
 
+static void midi_looper_update_metronome(uint32_t now) {
+    uint32_t beat_duration = 60000000UL / looper_bpm;
+
+    uint32_t elapsed = (uint32_t)(now - looper_clock_epoch);
+    uint32_t current_beat = elapsed / beat_duration;
+
+    while (looper_last_beat < current_beat) {
+        looper_last_beat++;
+
+        if (looper_metronome_enabled) {
+            // Accent the first beat of every 4/4 bar.
+            bool accent = (looper_last_beat % 4 == 0);
+            audio_metronome_trigger(accent);
+        }
+    }
+}
+
 // Call frequently from the Arduino loop().
 static void midi_looper_loop() {
+  
     uint32_t now = micros();
+
+    midi_looper_update_metronome(now);
 
     // Wait for the next bar boundary before recording.
     if (looper_state == MIDI_LOOPER_ARMED) {

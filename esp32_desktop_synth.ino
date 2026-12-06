@@ -157,14 +157,14 @@ void on_din_pitchbend(uint8_t channel, float val) {
 
 // usb host midi note callback
 void on_usb_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
-	//	Serial.printf("got usb note on %d %d\n", note, vel);
+	Serial.printf("got usb note on %d %d\n", note, vel);
 	audio_set_note(note, vel);
 	midi_looper_record_note(channel, note, vel);
 }
 
 // usb host midi pitch bend callback
 void on_usb_pitchbend(uint8_t channel, float val) {
-	//	Serial.printf("got pitchbend: %f\n", val);
+	Serial.printf("got pitchbend: %f\n", val);
  	audio_set_pitchbend(val);
 }
 
@@ -226,7 +226,7 @@ void setup() {
 	// start din midi
 	din_midi_init();
 
-	//	Serial.println("DIN MIDI input ready");
+	Serial.println("DIN MIDI input ready");
 
 	// start i2s audio thread
 	audio_start();

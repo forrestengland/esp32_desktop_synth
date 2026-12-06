@@ -486,7 +486,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "/home/forrest/programming_2026/esp32_desktop_synth/pcb/esp32_desktop_synth/export",
       "pos_files": "",
       "specctra_dsn": "",
       "step": "",

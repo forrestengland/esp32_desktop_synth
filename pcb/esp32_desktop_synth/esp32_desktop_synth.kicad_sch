@@ -2544,6 +2544,156 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:1N5822"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N5822"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/88526/1n5820.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "40V 3A Schottky Barrier Rectifier Diode, DO-201AD"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?201AD*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "1N5822_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N5822_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Forrest_Parts:ads1115_module"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4657,6 +4807,12 @@
 		(uuid "bfa975f3-2fff-4de2-8b6d-ac0563532a8c")
 	)
 	(junction
+		(at 242.57 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ee22f073-8e7c-4dfd-b77f-14b0e74a7a9d")
+	)
+	(junction
 		(at 222.25 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4904,6 +5060,16 @@
 	)
 	(wire
 		(pts
+			(xy 242.57 147.32) (xy 242.57 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bed5365-2808-4d53-b242-5a2b1c1c0094")
+	)
+	(wire
+		(pts
 			(xy 96.52 82.55) (xy 96.52 95.25)
 		)
 		(stroke
@@ -5084,7 +5250,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 151.13) (xy 247.65 151.13)
+			(xy 236.22 151.13) (xy 242.57 151.13)
 		)
 		(stroke
 			(width 0)
@@ -5451,6 +5617,16 @@
 			(type default)
 		)
 		(uuid "d7400842-3ff5-41f1-92f0-5a5a5ede42b6")
+	)
+	(wire
+		(pts
+			(xy 242.57 151.13) (xy 247.65 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d758a6af-c8dd-478d-9f3f-42f623137221")
 	)
 	(wire
 		(pts
@@ -6282,7 +6458,7 @@
 			)
 		)
 	)
-	(global_label "5v"
+	(global_label "5v_esp"
 		(shape input)
 		(at 27.94 184.15 180)
 		(fields_autoplaced yes)
@@ -6294,7 +6470,7 @@
 		)
 		(uuid "51b689ea-27be-4cb0-a798-26328321aef8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 22.7777 184.15 0)
+			(at 18.5444 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7043,6 +7219,28 @@
 		(uuid "d29140c3-f476-4229-ae04-d79857d2436d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 270.51 144.1534 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "5v_esp"
+		(shape input)
+		(at 242.57 139.7 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dcbdfa8b-c2e1-4895-8389-7ae52fad6536")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.57 130.3044 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8022,6 +8220,76 @@
 			(project ""
 				(path "/9a7303ea-f4de-4028-8fb2-6dfc8bc66315"
 					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N5822")
+		(at 242.57 143.51 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "54a38ce1-8d7e-4849-a5f3-dc4e1b2a33f8")
+		(property "Reference" "D2"
+			(at 245.11 141.9224 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1N5822"
+			(at 245.11 144.4624 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
+			(at 238.125 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/88526/1n5820.pdf"
+			(at 242.57 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "40V 3A Schottky Barrier Rectifier Diode, DO-201AD"
+			(at 242.57 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "68957553-db4f-4bda-8943-930ff8c9a8f4")
+		)
+		(pin "1"
+			(uuid "b0f5d2ba-ec9d-4d9f-9cf3-4e3b09c31f76")
+		)
+		(instances
+			(project ""
+				(path "/9a7303ea-f4de-4028-8fb2-6dfc8bc66315"
+					(reference "D2")
 					(unit 1)
 				)
 			)

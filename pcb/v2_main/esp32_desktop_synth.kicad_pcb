@@ -39,7 +39,7 @@
 		(tenting front back)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_55555554)
-			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_02000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
 			(usegerberattributes yes)
@@ -72,7 +72,7 @@
 			(subtractmaskfromsilk no)
 			(outputformat 4)
 			(mirror no)
-			(drillshape 0)
+			(drillshape 2)
 			(scaleselection 1)
 			(outputdirectory "/home/forrest/programming_2026/esp32_desktop_synth/pcb/v2_main/export/")
 		)
@@ -6363,46 +6363,46 @@
 	)
 	(gr_circle
 		(center 227.04 135.8)
-		(end 228.4 137.28)
+		(end 225.68 137.28)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "363283b9-1db8-42d7-9670-8c4b1b2e62c9")
 	)
 	(gr_circle
 		(center 86.13 44.95)
-		(end 84.09 44.95)
+		(end 88.17 44.95)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "3cb75f9a-dbbc-4175-8e95-610313b4bfbb")
 	)
 	(gr_circle
 		(center 85.12 136.38)
-		(end 86.85 137.4)
+		(end 83.39 137.4)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "687b6f45-4a31-47c0-abfa-52dd61ecc37f")
 	)
 	(gr_circle
 		(center 226.99 44.95)
-		(end 228.4 43.51)
+		(end 225.58 43.51)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
 		(fill no)
-		(layer "F.Cu")
+		(layer "B.Cu")
 		(uuid "f5d8e22e-16c4-4d9b-8209-acee82716bc9")
 	)
 	(gr_circle
@@ -6489,17 +6489,17 @@
 		(layer "Edge.Cuts")
 		(uuid "cc6f608a-48fc-41ce-881f-7da645451823")
 	)
-	(gr_text "esp32_s3_poly_synth_pfe_2026_rev1.0"
-		(at 229.99 93.84 90)
-		(layer "F.Cu")
+	(gr_text "esp32_s3_poly_synth_pfe_2026_main_rev2.0"
+		(at 227.74 99.91 270)
+		(layer "B.Cu")
 		(uuid "e709455a-71a6-4aad-a0da-e5c4e6c88a72")
 		(effects
 			(font
-				(size 1.5 1.5)
+				(size 2 1.5)
 				(thickness 0.3)
 				(bold yes)
 			)
-			(justify left bottom)
+			(justify left bottom mirror)
 		)
 	)
 	(segment

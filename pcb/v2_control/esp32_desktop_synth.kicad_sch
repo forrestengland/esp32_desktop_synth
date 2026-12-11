@@ -3106,7 +3106,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Forrest_parts:toggle_sw"
 			(at 205.74 80.01 0)
 			(effects
 				(font

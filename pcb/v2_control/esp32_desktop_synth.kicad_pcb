@@ -38,7 +38,7 @@
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting front back)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_55555555)
+			(layerselection 0x00000000_00000000_55555555_55555554)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_02000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -2620,8 +2620,8 @@
 	)
 	(via
 		(at 178 119.5)
-		(size 0.6)
-		(drill 0.3)
+		(size 2)
+		(drill 1)
 		(layers "F.Cu" "B.Cu")
 		(net 3)
 		(uuid "3c8500fa-e6ac-4a0d-8e9c-6ec46926b00f")

@@ -32,7 +32,7 @@ constexpr int BLOCK_FRAMES = 128;
 constexpr float MAX_AMPLITUDE = 0.5f;
 
 float voice_amp = 0.1f;
-float portamento = 0.2f;
+float portamento = 0.001f;
 
 // Protect shared audio parameters between tasks
 portMUX_TYPE synthMux = portMUX_INITIALIZER_UNLOCKED;
@@ -66,7 +66,6 @@ float env_filter_depth = 0.0f;
 
 #define OUTPUT_DRIVE 1.0f
 
-
 // --------------------------------------------------
 // Metronome audio renderer
 // --------------------------------------------------
@@ -94,7 +93,8 @@ void audio_metronome_trigger(bool accent) {
 
 // Called once at the beginning of each audio block.
 static void audio_metronome_begin_block() {
-    bool trigger = false;
+
+  bool trigger = false;
     bool accent = false;
 
     portENTER_CRITICAL(&metronomeMux);
@@ -297,6 +297,7 @@ void audio_init() {
 }
 
 void updateSynthVoice(int note, int velocity) {
+
   if (note < 0 || note > 127) return;
 
   portENTER_CRITICAL(&synthMux);
@@ -352,38 +353,6 @@ void updateSynthVoice(int note, int velocity) {
 
   portEXIT_CRITICAL(&synthMux);
 }
-
-/* void updateSynthVoice(int note, int velocity) {
-
-  if (velocity > 0) {
-
-    int vn = -1;
-    for (int v=0; v<VOICES; v++) {
-      if (voice[v].note == note || voice[v].env.stage == ENV_IDLE) {
-	vn = v;
-	break;
-      }
-    }
-
-    if (vn < 0) {
-      vn = nextvoice;
-      nextvoice = (nextvoice + 1) % VOICES;
-    }
-    
-    voice[vn].env.target_amplitude = MAX_AMPLITUDE * (velocity / 127.0f);
-    ar_envelope_set_gate(&voice[vn].env, 1);
-    voice[vn].note = note;
-    
-  } else { // note off
-    
-    for (int v=0; v<VOICES; v++) {
-      if (note == voice[v].note && voice[v].env.stage != ENV_IDLE) {
-	ar_envelope_set_gate(&voice[v].env, 0);
-      }
-    }
-  }
-
-  } */
 
 void audio_set_note(int note, int velocity) {
   updateSynthVoice(note, velocity);

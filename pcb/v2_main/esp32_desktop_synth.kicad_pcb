@@ -123,7 +123,7 @@
 	(net 43 "Net-(D1-K)")
 	(net 44 "5v")
 	(net 45 "Net-(U3-VO1)")
-	(net 46 "Net-(U5-in+)")
+	(net 46 "Net-(U5-in-)")
 	(net 47 "Net-(J5-Pad4)")
 	(net 48 "Net-(J5-Pad5)")
 	(net 49 "Net-(J6-Pad4)")
@@ -184,7 +184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -875,7 +875,7 @@
 		(property "Reference" "R2"
 			(at 0.95 -1.92 0)
 			(layer "F.SilkS")
-			(uuid "539b5e39-33af-4e9c-a3f1-1129427efd8a")
+			(uuid "12d9071b-6d13-4a87-9f1e-c8e6ec2c5f24")
 			(effects
 				(font
 					(size 1 1)
@@ -886,7 +886,7 @@
 		(property "Value" "220"
 			(at 1.33 1.81 0)
 			(layer "F.Fab")
-			(uuid "2800e108-15b8-4317-aaf6-25611c05dd5c")
+			(uuid "d9425607-f151-476f-9ee9-bfaf6b960ad7")
 			(effects
 				(font
 					(size 1 1)
@@ -894,11 +894,11 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "96fc390c-8e31-4db2-b92f-5dcb54f2accc")
+			(uuid "110506bd-2a3a-4170-b8ba-0ea164412453")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -910,7 +910,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e7c67377-7350-41dc-86de-b5c1bae0aaf8")
+			(uuid "4d3fabc9-3393-4de3-9bac-b3695b079a48")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2056,7 +2056,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2941,7 +2941,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4384,7 +4384,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4698,7 +4698,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5032,7 +5032,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5177,7 +5177,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5445,7 +5445,7 @@
 			(drill oval 3.2 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 46 "Net-(U5-in+)")
+			(net 46 "Net-(U5-in-)")
 			(pintype "passive")
 			(uuid "44c9f8f3-18e6-46ce-b7cb-3812ac479f40")
 		)
@@ -5500,7 +5500,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5644,7 +5644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5788,7 +5788,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5932,7 +5932,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6048,170 +6048,6 @@
 			)
 		)
 	)
-	(footprint "Forrest_parts:buck_module"
-		(layer "F.Cu")
-		(uuid "fe01b5dd-10ef-4d1d-9414-46712d076b8b")
-		(at 206.6 87.58 -90)
-		(property "Reference" "U5"
-			(at 0.5 -2 270)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "2f22efa3-399c-477e-bc6f-7c24698a2ef0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "~"
-			(at 0.5 -1 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "ebf5264a-1a69-4531-89ac-6d59ef902365")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bfd137bf-6d54-440c-8448-105aabd1f177")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b2bd75a2-99b6-42da-85d5-afee6ba7ec0e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/ac6063e2-00fe-4f91-8d76-8bb3cfd9980b")
-		(sheetname "/")
-		(sheetfile "esp32_desktop_synth.kicad_sch")
-		(attr smd)
-		(fp_line
-			(start -8.5 6.5)
-			(end -8.5 -5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "ee26ae44-43af-40ab-b39a-91bc7ce396d9")
-		)
-		(fp_line
-			(start 8.5 6.5)
-			(end -8.5 6.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "252f80ec-031b-43f2-a867-6ec08c2ca63d")
-		)
-		(fp_line
-			(start -8.5 -5.5)
-			(end 8.5 -5.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "adc26e34-007b-4091-9f5d-2e0bbb52737b")
-		)
-		(fp_line
-			(start 8.5 -5.5)
-			(end 8.5 6.5)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "9743dfe2-84ce-4765-a6dc-84558dc98efd")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0.5 1 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "2afb2052-ad7a-47e4-b597-70ce9a2bdc91")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole roundrect
-			(at -7 -4.5)
-			(size 2 3)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15)
-			(net 77 "pwr_sw_out")
-			(pinfunction "in-")
-			(pintype "input")
-			(thermal_bridge_angle 45)
-			(uuid "e5b949ed-8ec3-4b67-933d-98000075bd91")
-		)
-		(pad "2" thru_hole roundrect
-			(at -7 5.5)
-			(size 2 3)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15)
-			(net 46 "Net-(U5-in+)")
-			(pinfunction "in+")
-			(pintype "input")
-			(thermal_bridge_angle 45)
-			(uuid "b07192e9-1e38-4fba-b51c-1049e532a7f5")
-		)
-		(pad "3" thru_hole roundrect
-			(at 7 -4.5)
-			(size 2 3)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15)
-			(net 44 "5v")
-			(pinfunction "out-")
-			(pintype "output")
-			(thermal_bridge_angle 45)
-			(uuid "664c02f8-4f63-4678-8714-0c969f2245b4")
-		)
-		(pad "4" thru_hole roundrect
-			(at 7 5.5)
-			(size 2 3)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15)
-			(net 25 "gnd")
-			(pinfunction "out+")
-			(pintype "output")
-			(thermal_bridge_angle 45)
-			(uuid "dc7667d9-afb9-4d2e-a251-a04eaaac6b6d")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P1.90mm_Vertical"
 		(layer "B.Cu")
 		(uuid "0fafdf3f-20f8-4446-b057-138793b10068")
@@ -6242,7 +6078,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -6361,27 +6197,174 @@
 			)
 		)
 	)
-	(gr_circle
-		(center 227.04 135.8)
-		(end 225.68 137.28)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(fill no)
+	(footprint "Forrest_parts:buck_module"
 		(layer "B.Cu")
-		(uuid "363283b9-1db8-42d7-9670-8c4b1b2e62c9")
-	)
-	(gr_circle
-		(center 86.13 44.95)
-		(end 88.17 44.95)
-		(stroke
-			(width 0.2)
-			(type default)
+		(uuid "fe01b5dd-10ef-4d1d-9414-46712d076b8b")
+		(at 206 87.58 -90)
+		(property "Reference" "U5"
+			(at 0.5 2 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "2f22efa3-399c-477e-bc6f-7c24698a2ef0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
 		)
-		(fill no)
-		(layer "B.Cu")
-		(uuid "3cb75f9a-dbbc-4175-8e95-610313b4bfbb")
+		(property "Value" "~"
+			(at 0.5 1 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "ebf5264a-1a69-4531-89ac-6d59ef902365")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bfd137bf-6d54-440c-8448-105aabd1f177")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b2bd75a2-99b6-42da-85d5-afee6ba7ec0e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/ac6063e2-00fe-4f91-8d76-8bb3cfd9980b")
+		(sheetname "/")
+		(sheetfile "esp32_desktop_synth.kicad_sch")
+		(attr smd)
+		(fp_line
+			(start -8.5 5.5)
+			(end 8.5 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "adc26e34-007b-4091-9f5d-2e0bbb52737b")
+		)
+		(fp_line
+			(start 8.5 5.5)
+			(end 8.5 -6.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "9743dfe2-84ce-4765-a6dc-84558dc98efd")
+		)
+		(fp_line
+			(start -8.5 -6.5)
+			(end -8.5 5.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "ee26ae44-43af-40ab-b39a-91bc7ce396d9")
+		)
+		(fp_line
+			(start 8.5 -6.5)
+			(end -8.5 -6.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "B.SilkS")
+			(uuid "252f80ec-031b-43f2-a867-6ec08c2ca63d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.5 -1 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(uuid "2afb2052-ad7a-47e4-b597-70ce9a2bdc91")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at -7 4.5 180)
+			(size 2 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15)
+			(net 46 "Net-(U5-in-)")
+			(pinfunction "in-")
+			(pintype "input")
+			(thermal_bridge_angle 45)
+			(uuid "e5b949ed-8ec3-4b67-933d-98000075bd91")
+		)
+		(pad "2" thru_hole roundrect
+			(at -7 -5.5 180)
+			(size 2 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15)
+			(net 77 "pwr_sw_out")
+			(pinfunction "in+")
+			(pintype "input")
+			(thermal_bridge_angle 45)
+			(uuid "b07192e9-1e38-4fba-b51c-1049e532a7f5")
+		)
+		(pad "3" thru_hole roundrect
+			(at 7 4.5 180)
+			(size 2 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15)
+			(net 25 "gnd")
+			(pinfunction "out-")
+			(pintype "output")
+			(thermal_bridge_angle 45)
+			(uuid "664c02f8-4f63-4678-8714-0c969f2245b4")
+		)
+		(pad "4" thru_hole roundrect
+			(at 7 -5.5 180)
+			(size 2 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15)
+			(net 44 "5v")
+			(pinfunction "out+")
+			(pintype "output")
+			(thermal_bridge_angle 45)
+			(uuid "dc7667d9-afb9-4d2e-a251-a04eaaac6b6d")
+		)
+		(embedded_fonts no)
 	)
 	(gr_circle
 		(center 85.12 136.38)
@@ -6395,6 +6378,17 @@
 		(uuid "687b6f45-4a31-47c0-abfa-52dd61ecc37f")
 	)
 	(gr_circle
+		(center 86.13 44.95)
+		(end 88.17 44.95)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(fill no)
+		(layer "B.Cu")
+		(uuid "3cb75f9a-dbbc-4175-8e95-610313b4bfbb")
+	)
+	(gr_circle
 		(center 226.99 44.95)
 		(end 225.58 43.51)
 		(stroke
@@ -6406,25 +6400,25 @@
 		(uuid "f5d8e22e-16c4-4d9b-8209-acee82716bc9")
 	)
 	(gr_circle
-		(center 86.17 44.95)
-		(end 87.71 45.96)
+		(center 227.04 135.8)
+		(end 225.68 137.28)
 		(stroke
-			(width 0.05)
+			(width 0.2)
 			(type default)
 		)
 		(fill no)
-		(layer "Edge.Cuts")
-		(uuid "2d8de6f1-b696-4977-a597-df2db132e12b")
+		(layer "B.Cu")
+		(uuid "363283b9-1db8-42d7-9670-8c4b1b2e62c9")
 	)
 	(gr_line
-		(start 231.14 139.7)
-		(end 81.28 139.7)
+		(start 81.28 139.7)
+		(end 81.28 40.64)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3dda38ce-bcb3-47ca-b354-92ff36b54d04")
+		(uuid "8eeac6ff-22b5-433c-8a54-38ceb75a5b03")
 	)
 	(gr_circle
 		(center 85.18 136.32)
@@ -6438,15 +6432,15 @@
 		(uuid "46478a8f-6cea-44ed-9a01-a7bf62dc1f21")
 	)
 	(gr_circle
-		(center 227.03 135.74)
-		(end 228.09 137.19)
+		(center 86.17 44.95)
+		(end 87.71 45.96)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "46f414ea-3dc1-4807-b62d-78753a8fa073")
+		(uuid "2d8de6f1-b696-4977-a597-df2db132e12b")
 	)
 	(gr_circle
 		(center 227.01 44.88)
@@ -6459,15 +6453,26 @@
 		(layer "Edge.Cuts")
 		(uuid "613f9878-1c44-4131-9e67-a783600f44eb")
 	)
+	(gr_circle
+		(center 227.03 135.74)
+		(end 228.09 137.19)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "46f414ea-3dc1-4807-b62d-78753a8fa073")
+	)
 	(gr_line
-		(start 81.28 139.7)
+		(start 231.14 40.64)
 		(end 81.28 40.64)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8eeac6ff-22b5-433c-8a54-38ceb75a5b03")
+		(uuid "cc6f608a-48fc-41ce-881f-7da645451823")
 	)
 	(gr_line
 		(start 231.14 40.64)
@@ -6480,14 +6485,14 @@
 		(uuid "99433bd1-d034-4343-9176-b6fa5ac8a3cf")
 	)
 	(gr_line
-		(start 231.14 40.64)
-		(end 81.28 40.64)
+		(start 231.14 139.7)
+		(end 81.28 139.7)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cc6f608a-48fc-41ce-881f-7da645451823")
+		(uuid "3dda38ce-bcb3-47ca-b354-92ff36b54d04")
 	)
 	(gr_text "esp32_s3_poly_synth_pfe_2026_main_rev2.0"
 		(at 227.74 99.91 270)

@@ -146,54 +146,55 @@ void on_enc_btn(int enc, int state) {
 
 // din midi note on callback - vel of 0 is note off
 void on_din_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
-    audio_set_note(note, vel);  // Live monitoring
-    midi_looper_record_note(channel, note, vel);
+  //  Serial.printf("din note on: %d %d %d\n", channel, note, vel);
+  audio_set_note(note, vel);  // Live monitoring
+    //    midi_looper_record_note(channel, note, vel);
 }
 
 // din midi pitch bend callback
 void on_din_pitchbend(uint8_t channel, float val) {
-	audio_set_pitchbend(val);
+  audio_set_pitchbend(val);
 }
 
 // usb host midi note callback
 void on_usb_noteon(uint8_t channel, uint8_t note, uint8_t vel) {
-	Serial.printf("got usb note on %d %d\n", note, vel);
-	audio_set_note(note, vel);
-	midi_looper_record_note(channel, note, vel);
+  //	Serial.printf("got usb note on %d %d\n", note, vel);
+  audio_set_note(note, vel);
+  //	midi_looper_record_note(channel, note, vel);
 }
 
 // usb host midi pitch bend callback
 void on_usb_pitchbend(uint8_t channel, float val) {
-	Serial.printf("got pitchbend: %f\n", val);
+  //	Serial.printf("got pitchbend: %f\n", val);
  	audio_set_pitchbend(val);
 }
 
 // usb midi control change callback
 void on_usb_cc(uint8_t channel, uint8_t cc, uint8_t val) {
 	//	Serial.printf("got usb midi cc %d %d\n", cc, val);
-	if (cc == 1) {
-		audio_set_lfo_pitch_depth((float)val / 127.0f);
-	} else if (cc == 12) {
-		audio_set_lfo_freq((float)val / 127.0f * 100.0f);
-	} else if (cc == 13) {
-		audio_set_lfo_filter_depth((float)val / 127.0f);
-	} else if (cc == 14) {
-		audio_set_env_filter_depth((float)val / 127.0f);
-	} else if (cc == 7) {
-		audio_set_amp((float)val / 127.0f);
-	} else if (cc == 15) {
-		audio_set_portamento((float)val / 127.0f);
-	}
+  if (cc == 1) {
+    audio_set_lfo_pitch_depth((float)val / 127.0f);
+  } else if (cc == 12) {
+    audio_set_lfo_freq((float)val / 127.0f * 100.0f);
+  } else if (cc == 13) {
+    audio_set_lfo_filter_depth((float)val / 127.0f);
+  } else if (cc == 14) {
+    audio_set_env_filter_depth((float)val / 127.0f);
+  } else if (cc == 7) {
+    audio_set_amp((float)val / 127.0f);
+  } else if (cc == 15) {
+    audio_set_portamento((float)val / 127.0f);
+  }
 }
 
 // din midi control change callback
 void on_din_cc(uint8_t channel, uint8_t ccnum, uint8_t val) {
-	on_usb_cc(channel, ccnum, val);
+  on_usb_cc(channel, ccnum, val);
 }
 
 // other button / switch pressed. unused
 void on_button(int button, int state) {
-	Serial.printf("button %d: %d\n", button, state);
+  //	Serial.printf("button %d: %d\n", button, state);
 	//	audio_set_wavetable(state);
 }
 
@@ -218,70 +219,69 @@ void setup() {
   Serial.println("ESP32-S3 poly synth");
 
 	// start midi looper 
-	midi_looper_init();
+  /*	midi_looper_init();
 	midi_looper_set_tempo(looper_tempo);
 	midi_looper_set_length(looper_length_bars);
-	midi_looper_set_metronome(looper_metronome);	
+	midi_looper_set_metronome(looper_metronome);	*/
 
 	// start din midi
-	din_midi_init();
-
-	Serial.println("DIN MIDI input ready");
+  din_midi_init();
+  Serial.println("DIN MIDI input ready");
 
 	// start i2s audio thread
-	audio_start();
+  audio_start();
 
 	// start pots
-	pots_init();
+	//	pots_init();
 
 	// start screen
-	oled_init();
+	//	oled_init();
 
 	// start encoders
-	encoders_init();
+	//	encoders_init();
 
 	// start buttons. unused
-	buttons_init();
+	//	buttons_init();
 
 	// start usb midi
-	usb_midi_init();
+  usb_midi_init();
 
 	// set din midi event callbacks
-	din_midi_set_noteon_callback(on_din_noteon);
-	din_midi_set_pitchbend_callback(on_din_pitchbend);
-	din_midi_set_control_callback(on_din_cc);
-	din_midi_set_realtime_callback(midi_looper_midi_clock_message);	
+  din_midi_set_noteon_callback(on_din_noteon);
+  din_midi_set_pitchbend_callback(on_din_pitchbend);
+  din_midi_set_control_callback(on_din_cc);
+	//	din_midi_set_realtime_callback(midi_looper_midi_clock_message);	
 
 	// set usb midi event callbacks
-	usb_midi_set_noteon_callback(on_usb_noteon);
-	usb_midi_set_pitchbend_callback(on_usb_pitchbend);
-	usb_midi_set_control_callback(on_usb_cc);
+  usb_midi_set_noteon_callback(on_usb_noteon);
+  usb_midi_set_pitchbend_callback(on_usb_pitchbend);
+  usb_midi_set_control_callback(on_usb_cc);
 
 	// set other control callbacks
-	pots_set_callback(on_pots);
-	buttons_set_callback(on_button);
-	encoders_set_rotation_callback(on_enc_turn);
-	encoders_set_button_callback(on_enc_btn);
+	//	pots_set_callback(on_pots);
+	//	buttons_set_callback(on_button);
+	//	encoders_set_rotation_callback(on_enc_turn);
+	//	encoders_set_button_callback(on_enc_btn);
 
-	audio_set_attack(0.001f);
-	audio_set_release(0.1f);
+  audio_set_attack(0.001f);
+  audio_set_release(0.1f);
 }
 
 // main loop
 void loop() {
 
 	// process din midi messages
-	din_midi_loop();
-	usb_midi_loop();
+  din_midi_loop();
+  usb_midi_loop();
 
 	// check controls
-	pots_loop();
-	encoders_loop();
-	buttons_loop();
+	//	pots_loop();
+	//	encoders_loop();
+	//	buttons_loop();
 
 	// process looper
-	midi_looper_loop();
+	//	midi_looper_loop();
 
 	// update screen
-	oled_loop();
+	//	oled_loop();
 }

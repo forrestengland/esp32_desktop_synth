@@ -29,7 +29,7 @@ constexpr int I2S_DOUT = 7;
 
 // -------- Audio settings --------
 constexpr int BLOCK_FRAMES = 128;
-constexpr float MAX_AMPLITUDE = 0.1f;
+constexpr float MAX_AMPLITUDE = 0.5f;
 
 float voice_amp = 0.1f;
 float portamento = 0.2f;
@@ -297,6 +297,63 @@ void audio_init() {
 }
 
 void updateSynthVoice(int note, int velocity) {
+  if (note < 0 || note > 127) return;
+
+  portENTER_CRITICAL(&synthMux);
+
+  if (velocity > 0) {
+    int vn = -1;
+
+    // 1. First priority: reuse a voice already playing/releasing this exact note
+    for (int v = 0; v < VOICES; v++) {
+      if (voice[v].note == note) {
+        vn = v;
+        break;
+      }
+    }
+
+    // 2. Second priority: find a completely idle voice
+    if (vn < 0) {
+      for (int v = 0; v < VOICES; v++) {
+        if (voice[v].env.stage == ENV_IDLE) {
+          vn = v;
+          break;
+        }
+      }
+    }
+
+    // 3. Third priority: steal a voice currently in release phase
+    if (vn < 0) {
+      for (int v = 0; v < VOICES; v++) {
+        if (voice[v].env.stage == ENV_RELEASE) {
+          vn = v;
+          break;
+        }
+      }
+    }
+
+    // 4. Last resort: round-robin steal an active voice
+    if (vn < 0) {
+      vn = nextvoice;
+      nextvoice = (nextvoice + 1) % VOICES;
+    }
+
+    voice[vn].note = note;
+    voice[vn].env.target_amplitude = MAX_AMPLITUDE * (velocity / 127.0f);
+    ar_envelope_set_gate(&voice[vn].env, 1);
+
+  } else { // Note Off (velocity == 0)
+    for (int v = 0; v < VOICES; v++) {
+      if (voice[v].note == note && voice[v].env.stage != ENV_IDLE) {
+        ar_envelope_set_gate(&voice[v].env, 0);
+      }
+    }
+  }
+
+  portEXIT_CRITICAL(&synthMux);
+}
+
+/* void updateSynthVoice(int note, int velocity) {
 
   if (velocity > 0) {
 
@@ -326,7 +383,7 @@ void updateSynthVoice(int note, int velocity) {
     }
   }
 
-}
+  } */
 
 void audio_set_note(int note, int velocity) {
   updateSynthVoice(note, velocity);

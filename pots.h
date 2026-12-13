@@ -21,7 +21,7 @@ void pots_set_callback(pots_callback cbk) {
   pots_cbk = cbk;
 }
 
-void pots_init() {
+/* void pots_init() {
 
   Wire.begin(I2C_SDA, I2C_SCL);
   Wire.setClock(400000);
@@ -30,6 +30,35 @@ void pots_init() {
     Serial.println("ADS1115 init FAILED (check wiring, ADDR pin to GND)");
     while (true) delay(1000);
   }
+
+  ads.setGain(GAIN_ONE);
+  ads.setDataRate(RATE_ADS1115_860SPS);
+  Serial.println("ADS1115 OK. Sweep each pot fully, min/max are tracked.");
+} */
+
+void pots_init() {
+
+  Wire.begin(I2C_SDA, I2C_SCL);
+
+  Serial.println("I2C scan:");
+  int found = 0;
+  for (uint8_t addr = 1; addr < 127; addr++) {
+    Wire.beginTransmission(addr);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf("  device at 0x%02X\n", addr);
+      found++;
+    }
+  }
+  if (!found) Serial.println("  nothing found, check SDA/SCL wiring and pull-up");
+
+  // Pass &Wire explicitly so it uses your custom SDA/SCL pins
+  if (!ads.begin(0x48, &Wire)) {
+    Serial.println("ADS1115 init FAILED (check wiring, ADDR pin to GND)");
+    while (true) delay(1000);
+  }
+
+  // Set the 400kHz clock AFTER ads.begin(), as begin() resets it to 100kHz
+			     //  Wire.setClock(400000);
 
   ads.setGain(GAIN_ONE);
   ads.setDataRate(RATE_ADS1115_860SPS);

@@ -232,7 +232,7 @@ void setup() {
   audio_start();
 
 	// start pots
-	//	pots_init();
+  pots_init();
 
 	// start screen
 	//	oled_init();

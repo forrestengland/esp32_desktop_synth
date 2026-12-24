@@ -235,10 +235,10 @@ void setup() {
   pots_init();
 
 	// start screen
-	//	oled_init();
+	oled_init();
 
 	// start encoders
-	//	encoders_init();
+	encoders_init();
 
 	// start buttons. unused
 	//	buttons_init();
@@ -258,10 +258,10 @@ void setup() {
   usb_midi_set_control_callback(on_usb_cc);
 
 	// set other control callbacks
-	//	pots_set_callback(on_pots);
+	pots_set_callback(on_pots);
 	//	buttons_set_callback(on_button);
-	//	encoders_set_rotation_callback(on_enc_turn);
-	//	encoders_set_button_callback(on_enc_btn);
+	encoders_set_rotation_callback(on_enc_turn);
+	encoders_set_button_callback(on_enc_btn);
 
   audio_set_attack(0.001f);
   audio_set_release(0.1f);
@@ -275,13 +275,13 @@ void loop() {
   usb_midi_loop();
 
 	// check controls
-	//	pots_loop();
-	//	encoders_loop();
+	pots_loop();
+	encoders_loop();
 	//	buttons_loop();
 
 	// process looper
 	//	midi_looper_loop();
 
 	// update screen
-	//	oled_loop();
+	oled_loop();
 }

@@ -3194,7 +3194,7 @@
 		(pad "1" thru_hole roundrect
 			(at -5.08 0)
 			(size 1.5 2)
-			(drill 0.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
@@ -3207,7 +3207,7 @@
 		(pad "2" thru_hole roundrect
 			(at -2.54 0)
 			(size 1.5 2)
-			(drill 0.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
@@ -3220,7 +3220,7 @@
 		(pad "3" thru_hole roundrect
 			(at 0 0)
 			(size 1.5 2)
-			(drill 0.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
@@ -3233,7 +3233,7 @@
 		(pad "4" thru_hole roundrect
 			(at 2.54 0)
 			(size 1.5 2)
-			(drill 0.7)
+			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15)
@@ -6522,7 +6522,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm*")
-		(path "/9a05f1d0-0e25-4a5d-ba69-bbe6a735dd12")
+		(path "/a95925c1-106a-4423-bbdd-8b0c9ec00324")
 		(sheetname "/")
 		(sheetfile "esp32_desktop_synth.kicad_sch")
 		(attr through_hole)
